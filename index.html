@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body class="body">
+    <form id="calculator" class="formm">
+      <h1 style="color: blue">آله حاسبة بسيطة</h1>
+      <div class="form-calculator">
+        <input id="num1" type="number" tabindex="1" placeholder="الرقم الأول" />
+        <select name="operator" id="operations" required>
+          <option value="+">+</option>
+          <option value="-">-</option>
+          <option value="*">*</option>
+          <option value="/">/</option>
+        </select>
+        <input
+          id="num2"
+          type="number"
+          tabindex="2"
+          placeholder="الرقم الثاني"
+        />
+      </div>
+      <button type="submit" class="button">احسب</button>
+    </form>
+
+    <style>
+      .body {
+        background-color: aqua;
+      }
+      .formm {
+        background-color: #fdf5e6;
+        padding: 20px;
+        max-width: 400px;
+        margin: 50px auto;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #7d0e0e;
+        text-align: center;
+      }
+      .button {
+        background-color: rgb(205, 195, 204);
+        color: white;
+        border-radius: 5px;
+        margin-top: 15px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-c 0.3s ease;
+      }
+    </style>
+    <script>
+    document.getElementById('calculator').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const num1 = Number(document.getElementById('num1').value);
+        const num2 = Number(document.getElementById('num2').value);
+        const operators = document.getElementById('operations').value;
+       
+    if (isNaN(num1) || isNaN(num2)) {
+      result = "يرجى إدخال رقمين صحيحين";
+    } else {
+      switch (operators) {
+        case '+':
+          result = num1+num2;
+          
+          break;
+        case '-':
+          result = num1- num2 ;
+          break;
+        case '*':
+          result = num1*num2;
+          break;
+       case '/':
+          result = num2 !== 0 ? num1 / num2 : "لا يمكن القسمة على صفر";
+          break;
+        default:
+          result = "عملية غير صالحة"; 
+      }
+window.alert('النتيجة هي : '+result);
+
+
+
+
+    }
+
+
+
+
+    });
+      
+
+
+    </script>
+  </body>
+</html>
